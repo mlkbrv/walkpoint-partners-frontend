@@ -14,7 +14,7 @@ export default function RedeemPage() {
     const unique_code = raw.replace(/\s/g, "").toUpperCase();
     if (unique_code.length < 4) {
       setStatus("err");
-      setMessage("Введите код (12 символов по спецификации).");
+      setMessage("Enter a valid code (12 characters per API spec).");
       return;
     }
     setSubmitting(true);
@@ -23,11 +23,11 @@ export default function RedeemPage() {
     try {
       await redeemCoupon(unique_code);
       setStatus("ok");
-      setMessage("Купон успешно выкуплен.");
+      setMessage("Coupon redeemed successfully.");
       setCode("");
     } catch (e) {
       setStatus("err");
-      setMessage(e instanceof Error ? e.message : "Ошибка выкупа");
+      setMessage(e instanceof Error ? e.message : "Redemption failed");
     } finally {
       setSubmitting(false);
     }
@@ -45,7 +45,7 @@ export default function RedeemPage() {
     if (!("BarcodeDetector" in window)) {
       setStatus("err");
       setMessage(
-        "В этом браузере нет BarcodeDetector. Введите код вручную или откройте в Chrome/Edge.",
+        "BarcodeDetector is not available in this browser. Enter the code manually or use Chrome/Edge.",
       );
       return;
     }
@@ -61,31 +61,31 @@ export default function RedeemPage() {
       const raw = codes[0]?.rawValue;
       if (!raw) {
         setStatus("err");
-        setMessage("QR не найден на изображении.");
+        setMessage("No QR code found in the image.");
         return;
       }
       setCode(raw);
       await submit(raw);
     } catch {
       setStatus("err");
-      setMessage("Не удалось прочитать QR с фото.");
+      setMessage("Could not read QR from the photo.");
     }
   }
 
   return (
     <div>
       <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
-        Выкуп по коду
+        Redeem by code
       </h1>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">POST /api/market/redeem/</code> с полем{" "}
-        <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">unique_code</code>. Код из QR пользователя (12 символов).
+        <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">POST /api/market/redeem/</code> with body field{" "}
+        <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">unique_code</code> — the value from the customer’s QR (12 characters).
       </p>
 
       <form onSubmit={onSubmit} className="mt-8 max-w-md space-y-4">
         <div>
           <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            Код купона
+            Coupon code
           </label>
           <input
             value={code}
@@ -112,14 +112,14 @@ export default function RedeemPage() {
             disabled={submitting}
             className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
-            {submitting ? "Отправка…" : "Выкупить"}
+            {submitting ? "Submitting…" : "Redeem"}
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium dark:border-zinc-600"
           >
-            Скан с фото (QR)
+            Scan from photo (QR)
           </button>
           <input
             ref={fileInputRef}
@@ -132,8 +132,8 @@ export default function RedeemPage() {
         </div>
       </form>
       <p className="mt-6 max-w-md text-xs text-zinc-500">
-        Ответы API: 200 — успех; 404 — купон не найден; 403 — чужой бренд; 400 —
-        уже выкуплен или истёк.
+        API responses: 200 — success; 404 — coupon not found; 403 — wrong brand;
+        400 — already redeemed or expired.
       </p>
     </div>
   );

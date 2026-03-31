@@ -17,7 +17,7 @@ export default function LoginPage() {
     try {
       await login(email.trim(), password);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Ошибка входа");
+      setError(err instanceof Error ? err.message : "Sign-in failed");
     } finally {
       setSubmitting(false);
     }
@@ -26,7 +26,7 @@ export default function LoginPage() {
   if (loading || user) {
     return (
       <div className="flex flex-1 items-center justify-center bg-zinc-100 dark:bg-zinc-950">
-        <p className="text-sm text-zinc-500">Загрузка…</p>
+        <p className="text-sm text-zinc-500">Loading…</p>
       </div>
     );
   }
@@ -35,10 +35,10 @@ export default function LoginPage() {
     <div className="flex flex-1 flex-col items-center justify-center bg-zinc-100 px-4 py-12 dark:bg-zinc-950">
       <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
-          WalkPoint — кабинет партнёра
+          WalkPoint — Partner portal
         </h1>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-          Войдите с учётной записью с ролью PARTNER.
+          Sign in with an account that has the PARTNER role.
         </p>
         <form onSubmit={onSubmit} className="mt-8 space-y-4">
           <div>
@@ -63,7 +63,7 @@ export default function LoginPage() {
               htmlFor="password"
               className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
             >
-              Пароль
+              Password
             </label>
             <input
               id="password"
@@ -83,7 +83,7 @@ export default function LoginPage() {
             disabled={submitting}
             className="w-full rounded-lg bg-emerald-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
           >
-            {submitting ? "Вход…" : "Войти"}
+            {submitting ? "Signing in…" : "Sign in"}
           </button>
         </form>
       </div>

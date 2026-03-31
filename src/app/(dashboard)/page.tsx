@@ -6,23 +6,23 @@ import { useAuth } from "@/components/auth-provider";
 const cards = [
   {
     href: "/brand",
-    title: "Профиль бренда",
-    text: "Название, описание и логотип для вашего бренда.",
+    title: "Brand profile",
+    text: "Brand name, description, and logo.",
   },
   {
     href: "/stories",
-    title: "Сторис",
-    text: "Рекламные истории и награды за просмотр.",
+    title: "Stories",
+    text: "Promotional stories and view rewards.",
   },
   {
     href: "/coupons",
-    title: "Шаблоны купонов",
-    text: "Каталог и создание предложений в маркетплейсе.",
+    title: "Coupon templates",
+    text: "Browse and create marketplace offers.",
   },
   {
     href: "/redeem",
-    title: "Выкуп купона",
-    text: "Ввод или сканирование кода из QR пользователя.",
+    title: "Redeem coupon",
+    text: "Enter or scan the code from a customer’s QR.",
   },
 ];
 
@@ -32,17 +32,17 @@ export default function DashboardPage() {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-        Дашборд
+        Dashboard
       </h1>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        Вы вошли как{" "}
+        Signed in as{" "}
         <span className="font-medium text-zinc-800 dark:text-zinc-200">
           {user?.email}
         </span>
         {partnerProfile && (
           <>
             {" "}
-            · бренд:{" "}
+            · brand:{" "}
             <span className="font-medium text-zinc-800 dark:text-zinc-200">
               {partnerProfile.brand_name}
             </span>
@@ -50,9 +50,9 @@ export default function DashboardPage() {
         )}
       </p>
       <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-100">
-        Сначала откройте раздел «Профиль бренда» и сохраните данные — так на
-        бэкенде создаётся партнёрский профиль (lazy). Без этого часть операций
-        может быть недоступна.
+        Open <strong>Brand profile</strong> first and save your details — that
+        creates your partner profile on the backend (lazy). Some actions may
+        fail until you do.
       </p>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {cards.map((c) => (

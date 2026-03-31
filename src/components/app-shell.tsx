@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "./auth-provider";
 
 const nav = [
-  { href: "/", label: "Дашборд" },
-  { href: "/brand", label: "Профиль бренда" },
-  { href: "/stories", label: "Сторис" },
-  { href: "/coupons", label: "Купоны" },
-  { href: "/redeem", label: "Выкуп по QR" },
+  { href: "/", label: "Dashboard" },
+  { href: "/brand", label: "Brand profile" },
+  { href: "/stories", label: "Stories" },
+  { href: "/coupons", label: "Coupons" },
+  { href: "/redeem", label: "Redeem QR" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -24,7 +24,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             WalkPoint
           </p>
           <p className="mt-1 font-semibold text-zinc-900 dark:text-zinc-100">
-            Кабинет партнёра
+            Partner portal
           </p>
           {partnerProfile && (
             <p className="mt-2 truncate text-sm text-zinc-600 dark:text-zinc-400">
@@ -60,7 +60,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             onClick={() => logout()}
             className="mt-2 w-full rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
-            Выйти
+            Sign out
           </button>
         </div>
       </aside>

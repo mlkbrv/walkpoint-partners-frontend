@@ -34,7 +34,7 @@ export default function CouponsPage() {
       const all = await fetchAllPaginated<CouponTemplate>("/api/market/?page=1");
       setTemplates(all);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Ошибка загрузки");
+      setError(e instanceof Error ? e.message : "Failed to load");
     } finally {
       setLoading(false);
     }
@@ -73,14 +73,14 @@ export default function CouponsPage() {
           ...(expiryDate ? { expiry_date: expiryDate } : {}),
         });
       }
-      setFormOk("Шаблон создан.");
+      setFormOk("Template created.");
       setTitle("");
       setDescription("");
       setImageFile(null);
       await load();
     } catch (err) {
       setFormError(
-        err instanceof Error ? err.message : "Не удалось создать шаблон",
+        err instanceof Error ? err.message : "Could not create template",
       );
     } finally {
       setCreating(false);
@@ -90,21 +90,21 @@ export default function CouponsPage() {
   return (
     <div>
       <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
-        Шаблоны купонов
+        Coupon templates
       </h1>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        Каталог <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">GET /api/market/</code> — ниже отфильтровано по вашему partner id.
+        <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">GET /api/market/</code> — below is filtered to your partner id.
       </p>
 
       {!partnerId && (
         <p className="mt-4 text-sm text-amber-800 dark:text-amber-200">
-          Сначала сохраните профиль бренда.
+          Save your brand profile first.
         </p>
       )}
 
       <section className="mt-8 rounded-xl border border-zinc-200 bg-zinc-50/50 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
         <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">
-          Новый шаблон
+          New template
         </h2>
         <form onSubmit={onCreate} className="mt-4 max-w-lg space-y-3">
           <div>
@@ -127,7 +127,7 @@ export default function CouponsPage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium">price (монеты)</label>
+              <label className="text-sm font-medium">price (coins)</label>
               <input
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
@@ -155,7 +155,7 @@ export default function CouponsPage() {
             />
           </div>
           <div>
-            <label className="text-sm font-medium">image (файл)</label>
+            <label className="text-sm font-medium">image (file)</label>
             <input
               type="file"
               accept="image/*"
@@ -178,21 +178,21 @@ export default function CouponsPage() {
             disabled={creating}
             className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
-            {creating ? "Создание…" : "Создать шаблон"}
+            {creating ? "Creating…" : "Create template"}
           </button>
         </form>
       </section>
 
       <section className="mt-10">
         <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">
-          Мои шаблоны ({mine.length})
+          My templates ({mine.length})
         </h2>
         {loading ? (
-          <p className="mt-4 text-sm text-zinc-500">Загрузка…</p>
+          <p className="mt-4 text-sm text-zinc-500">Loading…</p>
         ) : error ? (
           <p className="mt-4 text-sm text-red-600">{error}</p>
         ) : mine.length === 0 ? (
-          <p className="mt-4 text-sm text-zinc-500">Пока нет шаблонов.</p>
+          <p className="mt-4 text-sm text-zinc-500">No templates yet.</p>
         ) : (
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {mine.map((t) => {
@@ -215,10 +215,10 @@ export default function CouponsPage() {
                       {t.title}
                     </p>
                     <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                      {t.price} монет · остаток {t.quantity}
+                      {t.price} coins · stock {t.quantity}
                     </p>
                     <p className="mt-1 text-xs text-zinc-500">
-                      доступен: {t.is_available ? "да" : "нет"}
+                      available: {t.is_available ? "yes" : "no"}
                     </p>
                   </div>
                 </li>

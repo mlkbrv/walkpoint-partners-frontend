@@ -30,7 +30,7 @@ export default function BrandPage() {
       setDescription(p.description ?? "");
       await refreshPartnerProfile();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Не удалось загрузить профиль");
+      setError(e instanceof Error ? e.message : "Could not load profile");
     } finally {
       setLoading(false);
     }
@@ -52,9 +52,9 @@ export default function BrandPage() {
       });
       setProfile(p);
       await refreshPartnerProfile();
-      setMessage("Сохранено.");
+      setMessage("Saved.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Ошибка сохранения");
+      setError(err instanceof Error ? err.message : "Save failed");
     } finally {
       setSaving(false);
     }
@@ -74,9 +74,9 @@ export default function BrandPage() {
       const p = await patchPartnerProfileForm(fd);
       setProfile(p);
       await refreshPartnerProfile();
-      setMessage("Логотип обновлён.");
+      setMessage("Logo updated.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Ошибка загрузки");
+      setError(err instanceof Error ? err.message : "Upload failed");
     } finally {
       setSaving(false);
       e.target.value = "";
@@ -84,7 +84,7 @@ export default function BrandPage() {
   }
 
   if (loading) {
-    return <p className="text-sm text-zinc-500">Загрузка профиля…</p>;
+    return <p className="text-sm text-zinc-500">Loading profile…</p>;
   }
 
   const logoSrc = resolveMediaUrl(profile?.logo ?? null);
@@ -92,10 +92,10 @@ export default function BrandPage() {
   return (
     <div>
       <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
-        Профиль бренда
+        Brand profile
       </h1>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        PATCH <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">/api/partners/profile/</code> — при первом запросе профиль создаётся автоматически.
+        <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">PATCH /api/partners/profile/</code> — the profile is created on first request (lazy).
       </p>
 
       {error && (
@@ -109,11 +109,11 @@ export default function BrandPage() {
 
       <form onSubmit={saveJson} className="mt-8 max-w-lg space-y-4">
         {profile && (
-          <p className="text-xs text-zinc-500">ID партнёра: {profile.id}</p>
+          <p className="text-xs text-zinc-500">Partner ID: {profile.id}</p>
         )}
         <div>
           <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            Название бренда
+            Brand name
           </label>
           <input
             value={brandName}
@@ -123,7 +123,7 @@ export default function BrandPage() {
         </div>
         <div>
           <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            Описание
+            Description
           </label>
           <textarea
             value={description}
@@ -134,7 +134,7 @@ export default function BrandPage() {
         </div>
         <div>
           <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            Логотип (multipart)
+            Logo (multipart)
           </label>
           {logoSrc && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -157,7 +157,7 @@ export default function BrandPage() {
           disabled={saving}
           className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
         >
-          {saving ? "Сохранение…" : "Сохранить текст"}
+          {saving ? "Saving…" : "Save text"}
         </button>
       </form>
     </div>

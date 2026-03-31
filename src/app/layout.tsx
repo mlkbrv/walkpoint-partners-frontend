@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "WalkPoint — кабинет партнёра",
-  description: "Профиль бренда, сторис, купоны и выкуп по QR",
+  title: "WalkPoint — Partner Portal",
+  description: "Brand profile, stories, coupons, and QR redemption",
 };
 
 export default function RootLayout({
@@ -25,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="ru"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">

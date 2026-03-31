@@ -90,7 +90,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const u = await fetchUserProfile();
       if (u.role !== "PARTNER") {
         clearTokens();
-        throw new Error("У этой учётной записи нет роли партнёра.");
+        throw new Error("This account does not have the PARTNER role.");
       }
       setUser(u);
       try {
